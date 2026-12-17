@@ -1,0 +1,17 @@
+Affective Portraiture: Emotionally Expressive Portrait Stylisation
+Yang Deng, Paul L. Rosin, David Mould and Yu-Kun Lai
+
+Target operating system
+Linux x86-64 with Python 3.11 and an NVIDIA CUDA GPU with native bfloat16.
+The reference configuration uses an 80 GB GPU.
+
+Install the dependencies and obtain the released checkpoint and third-party
+models as described in README.md. From the repository root, run
+
+    python reproduce_figure1.py
+
+The script writes 16 RGB PNGs to outputs/figure1/. It uses the released
+checkpoint, the 16 reference images and emotion labels from Figure 1, and
+frozen GPT-4.1 descriptions generated for the release. It runs offline once
+the models are installed and requires no training. The descriptions were
+generated anew, so the portrait pixels can differ from the published figure.

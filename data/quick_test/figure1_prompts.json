@@ -1,0 +1,180 @@
+[
+  {
+    "portrait": "images/20684.png",
+    "emotion": "excitement",
+    "panel": "top-1",
+    "estimated_age": 70,
+    "estimated_gender": "female",
+    "openai_model": "gpt-4.1-2025-04-14",
+    "prompt": "Paint a 70-year-old woman with joyful eyes, arms outstretched in animated wonder, standing amid swirling confetti in a festive city square. Use bold, exuberant Fauvist colors and energetic brushstrokes reminiscent of Matisse to convey the pure excitement radiating from her jubilant posture and smiling face.",
+    "seed": 1234,
+    "output": "top-1_20684_excitement.png"
+  },
+  {
+    "portrait": "images/32302.png",
+    "emotion": "amusement",
+    "panel": "top-2",
+    "estimated_age": 51,
+    "estimated_gender": "male",
+    "openai_model": "gpt-4.1-2025-04-14",
+    "prompt": "Paint a 51-year-old man laughing heartily in a bustling French café, mid-gesture with a glass raised, eyes crinkled with glee. Use loose, lively brushwork and bold colors in the style of Henri Toulouse-Lautrec to evoke contagious amusement amid the animated, impressionistic background.",
+    "seed": 1234,
+    "output": "top-2_32302_amusement.png"
+  },
+  {
+    "portrait": "images/05280.png",
+    "emotion": "awe",
+    "panel": "top-3",
+    "estimated_age": 35,
+    "estimated_gender": "male",
+    "openai_model": "gpt-4.1-2025-04-14",
+    "prompt": "Create a stylized painting of a 35-year-old man standing atop a mountain peak at dawn, mouth slightly open and eyes wide in awe as golden sunlight breaks through swirling mist. Use Romanticism techniques—dramatic lighting, sweeping landscape, and visible brushwork—to heighten the sense of sublime wonder.",
+    "seed": 1234,
+    "output": "top-3_05280_awe.png"
+  },
+  {
+    "portrait": "images/21427.png",
+    "emotion": "contentment",
+    "panel": "top-4",
+    "estimated_age": 36,
+    "estimated_gender": "male",
+    "openai_model": "gpt-4.1-2025-04-14",
+    "prompt": "A 36-year-old man sits serenely on a porch at golden hour, soft smile on his face, relaxed posture, holding a mug. Impressionist style with dappled brushstrokes, warm pastel palette, and loose, luminous lighting to evoke a peaceful, deeply contented atmosphere.",
+    "seed": 1234,
+    "output": "top-4_21427_contentment.png"
+  },
+  {
+    "portrait": "images/53019.png",
+    "emotion": "sadness",
+    "panel": "top-5",
+    "estimated_age": 35,
+    "estimated_gender": "female",
+    "openai_model": "gpt-4.1-2025-04-14",
+    "prompt": "A 35-year-old woman sits hunched on a rainy city bus, gazing out a fogged window, tears shimmering on her cheeks; inspired by Edward Hopper’s expressive realism, use muted blues and grays, strong shadows, and gentle brushwork to capture her quiet, lonely sadness.",
+    "seed": 1234,
+    "output": "top-5_53019_sadness.png"
+  },
+  {
+    "portrait": "images/14715.png",
+    "emotion": "fear",
+    "panel": "top-6",
+    "estimated_age": 30,
+    "estimated_gender": "female",
+    "openai_model": "gpt-4.1-2025-04-14",
+    "prompt": "A 30-year-old woman recoils in terror beside a shattered window, moonlight casting sharp shadows across her wide eyes and trembling hands. Painted in the stark, contorted forms and dramatic lighting of German Expressionism, the warped perspective and clashing colors heighten her palpable fear.",
+    "seed": 1234,
+    "output": "top-6_14715_fear.png"
+  },
+  {
+    "portrait": "images/11869.png",
+    "emotion": "anger",
+    "panel": "top-7",
+    "estimated_age": 57,
+    "estimated_gender": "female",
+    "openai_model": "gpt-4.1-2025-04-14",
+    "prompt": "A 57-year-old woman with furrowed brows and clenched fists stands defiantly in a stormy landscape, her coat flaring in the wind. Painted in bold, swirling brushstrokes inspired by Van Gogh, the intense colors and dynamic texture underscore her fiery anger and unyielding spirit.",
+    "seed": 1234,
+    "output": "top-7_11869_anger.png"
+  },
+  {
+    "portrait": "images/44569.png",
+    "emotion": "disgust",
+    "panel": "top-8",
+    "estimated_age": 34,
+    "estimated_gender": "male",
+    "openai_model": "gpt-4.1-2025-04-14",
+    "prompt": "A 34-year-old man recoils in a cramped, grimy room, nose wrinkled, lips curled in clear disgust as he pushes away a plate of spoiled food. Capture his tense posture and vivid expression in the raw, expressive brushstrokes and jarring colors of German Expressionism.",
+    "seed": 1234,
+    "output": "top-8_44569_disgust.png"
+  },
+  {
+    "portrait": "images/69108.png",
+    "emotion": "excitement",
+    "panel": "bottom-1",
+    "estimated_age": 60,
+    "estimated_gender": "female",
+    "openai_model": "gpt-4.1-2025-04-14",
+    "prompt": "A vibrant Fauvist-style painting of a 60-year-old woman, eyes wide and sparkling, laughing joyfully as she throws confetti in a sunlit park; bright, wild colors and energetic brushstrokes amplify her excitement, with swirling patterns echoing her animated gesture and lively, carefree spirit.",
+    "seed": 1234,
+    "output": "bottom-1_69108_excitement.png"
+  },
+  {
+    "portrait": "images/00442.png",
+    "emotion": "amusement",
+    "panel": "bottom-2",
+    "estimated_age": 42,
+    "estimated_gender": "male",
+    "openai_model": "gpt-4.1-2025-04-14",
+    "prompt": "Create a stylized painting in the loose, colorful manner of David Hockney: a 42-year-old man with tousled hair, eyes crinkled in laughter, seated casually on a bright sofa in a sunlit room, vivid brushstrokes and playful patterns emphasizing his infectious amusement and warmth.",
+    "seed": 1234,
+    "output": "bottom-2_00442_amusement.png"
+  },
+  {
+    "portrait": "images/36612.png",
+    "emotion": "awe",
+    "panel": "bottom-3",
+    "estimated_age": 51,
+    "estimated_gender": "female",
+    "openai_model": "gpt-4.1-2025-04-14",
+    "prompt": "A 51-year-old woman stands in a grand Gothic cathedral, her eyes wide and mouth slightly open in awe as sunlight pours through stained glass onto her upturned face; painted in the luminous, delicate brushstrokes and dramatic light contrasts of the Pre-Raphaelite style.",
+    "seed": 1234,
+    "output": "bottom-3_36612_awe.png"
+  },
+  {
+    "portrait": "images/12483.png",
+    "emotion": "contentment",
+    "panel": "bottom-4",
+    "estimated_age": 34,
+    "estimated_gender": "male",
+    "openai_model": "gpt-4.1-2025-04-14",
+    "prompt": "A 34-year-old woman reclines in a sunlit garden, eyes gently closed, a soft smile on her lips, surrounded by blooming wildflowers; painted in the harmonious, luminous palette and fluid brushwork of Pierre-Auguste Renoir, the scene radiates serene contentment and tranquil warmth.",
+    "seed": 1234,
+    "output": "bottom-4_12483_contentment.png",
+    "prompt_gender": "female",
+    "prompt_gender_source": "Figure 1 study annotation"
+  },
+  {
+    "portrait": "images/69512.png",
+    "emotion": "sadness",
+    "panel": "bottom-5",
+    "estimated_age": 60,
+    "estimated_gender": "female",
+    "openai_model": "gpt-4.1-2025-04-14",
+    "prompt": "A 60-year-old woman sits alone by a rain-streaked window, her face softly illuminated with melancholic light, her posture slouched and hands clasped in her lap; painted in the muted, blurred strokes of Edvard Munch’s Expressionist style to evoke deep, poignant sadness.",
+    "seed": 1234,
+    "output": "bottom-5_69512_sadness.png"
+  },
+  {
+    "portrait": "images/16872.png",
+    "emotion": "fear",
+    "panel": "bottom-6",
+    "estimated_age": 32,
+    "estimated_gender": "female",
+    "openai_model": "gpt-4.1-2025-04-14",
+    "prompt": "A 32-year-old woman, wide-eyed and recoiling in a dimly lit, confined room, her face streaked with shadow, cold sweat glistening; painted in the sharp, angular, exaggerated manner of German Expressionism, with bold contrasting colors and frantic brushstrokes heightening the sense of fear and tension.",
+    "seed": 1234,
+    "output": "bottom-6_16872_fear.png"
+  },
+  {
+    "portrait": "images/53083.png",
+    "emotion": "anger",
+    "panel": "bottom-7",
+    "estimated_age": 52,
+    "estimated_gender": "male",
+    "openai_model": "gpt-4.1-2025-04-14",
+    "prompt": "A stylized Baroque oil painting of a 52-year-old man, furrowed brow and clenched jaw, fists gripping a walking stick, standing in a darkly lit study. Deep chiaroscuro contrasts and dynamic brushwork emphasize the violent tension and smoldering anger on his face.",
+    "seed": 1234,
+    "output": "bottom-7_53083_anger.png"
+  },
+  {
+    "portrait": "images/32615.png",
+    "emotion": "disgust",
+    "panel": "bottom-8",
+    "estimated_age": 43,
+    "estimated_gender": "female",
+    "openai_model": "gpt-4.1-2025-04-14",
+    "prompt": "Paint a 43-year-old woman recoiling with a curled lip and furrowed brow, pushing away a plate of rotten food in a dimly lit diner. Use the expressive brushwork and bold colors of Edvard Munch, emphasizing dramatic shadows and swirling forms to amplify her visceral disgust.",
+    "seed": 1234,
+    "output": "bottom-8_32615_disgust.png"
+  }
+]
