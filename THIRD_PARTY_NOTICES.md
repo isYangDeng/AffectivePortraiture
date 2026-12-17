@@ -1,6 +1,6 @@
 # Third-party notices
 
-The FLUX denoising and identity-conditioning code in APS adapts [InfiniteYou](https://github.com/bytedance/InfiniteYou) and the [Diffusers FLUX ControlNet pipeline](https://github.com/huggingface/diffusers/tree/v0.31.0/src/diffusers/pipelines/flux). APS modifies those implementations for single-portrait inference and adds emotion conditioning.
+The FLUX denoising and identity-conditioning code in AffectivePortraiture adapts [InfiniteYou](https://github.com/bytedance/InfiniteYou) and the [Diffusers FLUX ControlNet pipeline](https://github.com/huggingface/diffusers/tree/v0.31.0/src/diffusers/pipelines/flux). AffectivePortraiture modifies those implementations for single-portrait inference and adds emotion conditioning.
 
 - Copyright (c) 2025 Bytedance Ltd. and/or its affiliates. All rights reserved.
 - Copyright (c) 2024 Black Forest Labs, The HuggingFace Team and The InstantX Team. All rights reserved.
@@ -238,3 +238,24 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## FFHQ quick-test photograph credits
+
+The release uses aligned photographs from the Flickr-Faces-HQ dataset by Tero Karras, Samuli Laine and Timo Aila. The study's copies were resized to 512 × 512. The collection and individual photographs have their own terms. Each attribution below follows the official FFHQ metadata. [FFHQ dataset and licence](https://github.com/NVlabs/ffhq-dataset#license) · [FFHQ paper](https://arxiv.org/abs/1812.04948) · [FFHQ metadata](https://github.com/NVlabs/ffhq-dataset#metadata)
+
+- `00442.png` by Todd L. Gilbert. [Original photograph](https://www.flickr.com/photos/agitprop/2666067733/) · [Attribution-NonCommercial License](https://creativecommons.org/licenses/by-nc/2.0/)
+- `05280.png` by Colações de Grau UFG. [Original photograph](https://www.flickr.com/photos/colacaoufg/40965083704/) · [Attribution-NonCommercial License](https://creativecommons.org/licenses/by-nc/2.0/)
+- `11869.png` by Jeff Moore. [Original photograph](https://www.flickr.com/photos/jeffgmoore/4816657779/) · [Attribution-NonCommercial License](https://creativecommons.org/licenses/by-nc/2.0/)
+- `12483.png` by Anthony Knuppel. [Original photograph](https://www.flickr.com/photos/t-o-n-y/2711488019/) · [Attribution License](https://creativecommons.org/licenses/by/2.0/)
+- `14715.png` by Masaki Tokutomi. [Original photograph](https://www.flickr.com/photos/tokutomi/9025555556/) · [Attribution-NonCommercial License](https://creativecommons.org/licenses/by-nc/2.0/)
+- `16872.png` by Megan Rosenbloom. [Original photograph](https://www.flickr.com/photos/abinka/6874283353/) · [Attribution-NonCommercial License](https://creativecommons.org/licenses/by-nc/2.0/)
+- `20684.png` by weinbergcollege. [Original photograph](https://www.flickr.com/photos/weinbergcollege/40190995650/) · [Attribution License](https://creativecommons.org/licenses/by/2.0/)
+- `21427.png` by Donald Judge. [Original photograph](https://www.flickr.com/photos/donaldjudge/36861856722/) · [Attribution License](https://creativecommons.org/licenses/by/2.0/)
+- `32302.png` by Jonny Hughes. [Original photograph](https://www.flickr.com/photos/jonny2love/41812780860/) · [Attribution-NonCommercial License](https://creativecommons.org/licenses/by-nc/2.0/)
+- `32615.png` by Beverly Yuen Thompson. [Original photograph](https://www.flickr.com/photos/snakegirlproductions/36847538783/) · [Attribution-NonCommercial License](https://creativecommons.org/licenses/by-nc/2.0/)
+- `36612.png` by Mark Halfmoon. [Original photograph](https://www.flickr.com/photos/markhalfmoon/17287133695/) · [Attribution-NonCommercial License](https://creativecommons.org/licenses/by-nc/2.0/)
+- `44569.png` by Camp ASCCA. [Original photograph](https://www.flickr.com/photos/campascca/43534119812/) · [Attribution-NonCommercial License](https://creativecommons.org/licenses/by-nc/2.0/)
+- `53019.png` by BTO. [Original photograph](https://www.flickr.com/photos/btouniversity/5025169955/) · [Attribution License](https://creativecommons.org/licenses/by/2.0/)
+- `53083.png` by @joefoodie. [Original photograph](https://www.flickr.com/photos/montage_man/5070956391/) · [Attribution License](https://creativecommons.org/licenses/by/2.0/)
+- `69108.png` by 3dom. [Original photograph](https://www.flickr.com/photos/visualities/894942870/) · [Attribution-NonCommercial License](https://creativecommons.org/licenses/by-nc/2.0/)
+- `69512.png` by Alzheimer's Association Illinois Chapter. [Original photograph](https://www.flickr.com/photos/greaterillinois/41521245292/) · [Attribution License](https://creativecommons.org/licenses/by/2.0/)

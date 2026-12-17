@@ -8,14 +8,9 @@ import sys
 
 def main():
     root = Path(__file__).resolve().parent
-    quick_test = root / "data" / "quick_test"
+    data = root / "data"
     output = root / "outputs" / "figure1"
-    inputs = json.loads((quick_test / "manifest.json").read_text(encoding="utf-8"))
-    settings = json.loads((quick_test / "figure1_prompts.json").read_text(encoding="utf-8"))
-
-    for reference, case in zip(inputs, settings, strict=True):
-        if any(reference[key] != case[key] for key in ("panel", "portrait", "emotion")):
-            raise ValueError(f"Figure 1 inputs and prompts disagree at {reference['panel']}.")
+    settings = json.loads((data / "prompts.json").read_text(encoding="utf-8"))
 
     for case in settings:
         print(f"{case['panel']} · {case['emotion']}", flush=True)
@@ -23,7 +18,7 @@ def main():
             [
                 sys.executable,
                 str(root / "inference.py"),
-                "--portrait", str(quick_test / case["portrait"]),
+                "--portrait", str(data / case["portrait"]),
                 "--emotion", case["emotion"],
                 "--prompt", case["prompt"],
                 "--seed", str(case["seed"]),

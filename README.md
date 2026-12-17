@@ -4,6 +4,14 @@ AffectivePortraiture is the official inference implementation for *Affective Por
 
 Given a reference portrait and a target emotion, the EPIC pipeline generates a stylised portrait with separate conditioning for facial identity and emotional expression.
 
+## Download AffectArt
+
+The AffectArt training and validation dataset contains 1,171 paired portraits, the target emotions and descriptions, and the original splits. Download it from Hugging Face using an account with access to the dataset. [AffectArt on Hugging Face](https://huggingface.co/datasets/isYang66/AffectArt)
+
+```bash
+huggingface-cli download isYang66/AffectArt --repo-type dataset --local-dir AffectArt
+```
+
 ## Installation
 
 Use Python 3.11 on Linux with an NVIDIA GPU that supports native bfloat16. The pipeline loads FLUX.1 [dev] and InfuseNet in bfloat16 on one GPU. Use an 80 GB GPU for the reference configuration and allow roughly 48 GB of disk space for the models.
@@ -77,30 +85,11 @@ curl --fail --location \
 
 The model providers set their own terms. See the [FLUX.1 [dev] licence](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/0ef5fff789c832c5c7f4e127f94c8b54bbcced44/LICENSE.md), [InfiniteYou model licence](https://huggingface.co/ByteDance/InfiniteYou/blob/fcaf3a938b2bce2a38ed88491a648eb771ea3376/LICENSE) and [InsightFace model terms](https://github.com/deepinsight/insightface#license).
 
-## Inference
+## Inference on your own portraits
 
-Use a portrait with a clearly visible face. When several faces are detected, the pipeline uses the largest.
-
-```bash
-python inference.py --portrait portrait.jpg --emotion awe \
-  --checkpoint checkpoints/affective_portraiture.safetensors --output outputs/awe.png --seed 1234
-```
+Use a portrait with a clearly visible face and choose the emotion you want the result to evoke. AntelopeV2 estimates the apparent age and gender of the largest face. OpenAI uses those attributes and the target emotion to write an art description. The portrait stays local. The description conditions both the emotion encoder and FLUX, alongside the target label in the emotion encoder.
 
 Supported emotions are **amusement**, **anger**, **awe**, **contentment**, **disgust**, **excitement**, **fear** and **sadness**.
-
-The defaults are 864 × 1152 pixels, 30 denoising steps, FLUX guidance of 3.5, InfuseNet conditioning and guidance scales of 1.0, and seed 1234. The seed controls both sampling operations. Inference runs offline once the models are in place.
-
-The emotion label fills a short default prompt. To reproduce a particular description, pass the exact text used for that image. The pipeline passes it to both the emotion encoder and FLUX.
-
-```bash
-python inference.py --portrait portrait.jpg --emotion contentment \
-  --prompt 'An oil portrait with a relaxed expression, warm light and soft brushwork.' \
-  --output outputs/contentment.png
-```
-
-## Generate a description with OpenAI
-
-The paper's enhanced inference pipeline uses AntelopeV2 to estimate the apparent age and gender of the largest face. OpenAI receives those estimates and the target emotion as text. The portrait stays local. The resulting English description and the target label condition the original EPIC generation pipeline.
 
 Install the OpenAI Python SDK for this step and set `OPENAI_API_KEY` in your environment. Download the additional [AntelopeV2 age and gender model](https://huggingface.co/ByteDance/InfiniteYou/blob/a9cf44d6c33da4ac09a47e17005a61de2b79e643/supports/insightface/models/antelopev2/genderage.onnx).
 
@@ -113,13 +102,17 @@ huggingface-cli download ByteDance/InfiniteYou \
 
 The additional file goes in `models/InfiniteYou/supports/insightface/models/antelopev2/genderage.onnx` beside `scrfd_10g_bnkps.onnx`. Prompt generation runs on CPU and uses only these two model files.
 
+Set `portrait` to your image path and `emotion` to your target emotion. The first command generates the description and the second uses it to stylise the portrait.
+
 ```bash
-portrait=data/quick_test/images/20684.png
-emotion=excitement
+portrait=portrait.jpg
+emotion=awe
 prompt=$(python generate_prompt.py --portrait "$portrait" --emotion "$emotion") &&
   python inference.py --portrait "$portrait" --emotion "$emotion" \
-    --prompt "$prompt" --output outputs/excitement.png --seed 1234
+    --prompt "$prompt" --output outputs/awe.png --seed 1234
 ```
+
+The default output is 864 × 1152 pixels, with 30 denoising steps, FLUX guidance of 3.5, and InfuseNet conditioning and guidance scales of 1.0.
 
 The default is `gpt-4.1-2025-04-14`, matching the model family named for the main-paper results. OpenAI lists its shutdown for 14 January 2027. Use `--model gpt-6-luna` to select OpenAI's replacement. Save the generated description and pass it back with `--prompt` to rerun the same conditioning. The inference seed controls image sampling. [OpenAI deprecation schedule](https://developers.openai.com/api/docs/deprecations)
 
@@ -137,18 +130,15 @@ After installing the dependencies and preparing the models above, run the follow
 python reproduce_figure1.py
 ```
 
-The script runs the released inference pipeline on all 16 reference portraits and target emotions from Figure 1. It writes one 864 × 1152 PNG per panel to `outputs/figure1/`, with the row and column in each filename. It uses the released checkpoint, 30 denoising steps, seed 1234 and the fixed [GPT-4.1 descriptions](data/quick_test/figure1_prompts.json). After model setup, it runs offline and requires neither training nor an OpenAI account.
+The script runs the released inference pipeline on all 16 reference portraits and target emotions from Figure 1. It writes one 864 × 1152 PNG per panel to `outputs/figure1/`, with the row and column in each filename. It uses the released checkpoint, 30 denoising steps, seed 1234 and the fixed [GPT-4.1 descriptions](data/prompts.json). After model setup, it runs offline and requires neither training nor an OpenAI account.
 
 The reference portraits and emotion labels match Figure 1. The descriptions were generated anew for this release, so the results can differ from the published portraits. The [replicability note](REPLICABILITY.txt) records the setup for review. [Graphics Replicability Stamp submission requirements](https://www.replicabilitystamp.org/requirements.html)
 
-## Data and offline quick test
+## Quick-test data
 
-See the [data layout](data/README.md) for the merged AffectArt manifest, the Figure 1 inputs and the FFHQ photograph credits. To check a single portrait using the built-in emotion prompt, run the following command.
+The `data/` directory contains the 16 FFHQ reference photographs from Figure 1 and the fixed prompt records in [`data/prompts.json`](data/prompts.json). These files are provided for a quick inference check. AntelopeV2 estimated the apparent age and gender locally, and OpenAI GPT-4.1 wrote a description from those attributes and the target emotion. For `12483.png`, the description uses the study's gender annotation. The prompt records contain the reference path, target emotion, description and seed for each panel. [FFHQ photograph credits](THIRD_PARTY_NOTICES.md#ffhq-quick-test-photograph-credits)
 
-```bash
-python inference.py --portrait data/quick_test/images/20684.png \
-  --emotion excitement --output outputs/quick-test.png
-```
+Run `python reproduce_figure1.py` for the examples with saved descriptions. To start with a new image, follow [Inference on your own portraits](#inference-on-your-own-portraits).
 
 ## Reproducibility
 

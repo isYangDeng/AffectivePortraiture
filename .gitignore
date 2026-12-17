@@ -9,7 +9,7 @@ __pycache__/
 /models/
 /checkpoints/
 /outputs/
-/data/AffectArt/images/
+/data/AffectArt/
 *.pth
 *.pt
 *.ckpt
