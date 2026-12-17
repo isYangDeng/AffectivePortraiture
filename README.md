@@ -4,14 +4,6 @@ AffectivePortraiture is the official inference implementation for *Affective Por
 
 Given a reference portrait and a target emotion, the EPIC pipeline generates a stylised portrait with separate conditioning for facial identity and emotional expression.
 
-## Download AffectArt
-
-The AffectArt training and validation dataset contains 1,171 paired portraits, the target emotions and descriptions, and the original splits. Download it from Hugging Face using an account with access to the dataset. [AffectArt on Hugging Face](https://huggingface.co/datasets/isYang66/AffectArt)
-
-```bash
-huggingface-cli download isYang66/AffectArt --repo-type dataset --local-dir AffectArt
-```
-
 ## Installation
 
 Use Python 3.11 on Linux with an NVIDIA GPU that supports native bfloat16. The pipeline loads FLUX.1 [dev] and InfuseNet in bfloat16 on one GPU. Use an 80 GB GPU for the reference configuration and allow roughly 48 GB of disk space for the models.
@@ -30,18 +22,16 @@ InsightFace builds from source and needs a C++ compiler and Python development h
 
 ## Model preparation
 
-Place the AffectivePortraiture checkpoint at `checkpoints/affective_portraiture.safetensors` or pass its location with `--checkpoint`. It contains the trained emotion-conditioning layers and fine-tuned CLIP vision parameters in their original float32 precision (1.24 GB, 403 tensors). The Git repository excludes the checkpoint and third-party weights.
-
 Download the [AffectivePortraiture inference checkpoint](https://huggingface.co/isYang66/AffectivePortraiture/resolve/5877137b27a682d8a22edc679d8409cba4726f55/affective_portraiture.safetensors) from the public Hugging Face model repository.
 
-```bash
+```
+cd AffectivePortraiture
+bash
 huggingface-cli download isYang66/AffectivePortraiture affective_portraiture.safetensors \
-  --revision 5877137b27a682d8a22edc679d8409cba4726f55 --local-dir checkpoints
+    --local-dir checkpoints
 ```
 
-The SHA-256 of `affective_portraiture.safetensors` is `d792cb5f1d4c8df019e32650f89e9d971750f568f9d9c9f6765fd9852bb75ea9`.
-
-Download the following files from their official sources. Keep each model's internal directory structure under `models/`, or point `--models-dir` to another directory with the same structure.
+Download the following files from their official sources. Keep each model's internal directory structure under `models/`.
 
 | Model | Destination under `models/` | Required files |
 | --- | --- | --- |
@@ -134,17 +124,13 @@ The script runs the released inference pipeline on all 16 reference portraits an
 
 The reference portraits and emotion labels match Figure 1. The descriptions were generated anew for this release, so the results can differ from the published portraits. The [replicability note](REPLICABILITY.txt) records the setup for review. [Graphics Replicability Stamp submission requirements](https://www.replicabilitystamp.org/requirements.html)
 
-## Quick-test data
+## Download AffectArt
 
-The `data/` directory contains the 16 FFHQ reference photographs from Figure 1 and the fixed prompt records in [`data/prompts.json`](data/prompts.json). These files are provided for a quick inference check. AntelopeV2 estimated the apparent age and gender locally, and OpenAI GPT-4.1 wrote a description from those attributes and the target emotion. For `12483.png`, the description uses the study's gender annotation. The prompt records contain the reference path, target emotion, description and seed for each panel. [FFHQ photograph credits](THIRD_PARTY_NOTICES.md#ffhq-quick-test-photograph-credits)
+The AffectArt training and validation dataset contains 1,171 paired portraits, the target emotions and descriptions, and the original splits. Download it from Hugging Face using an account with access to the dataset. [AffectArt on Hugging Face](https://huggingface.co/datasets/isYang66/AffectArt)
 
-Run `python reproduce_figure1.py` for the examples with saved descriptions. To start with a new image, follow [Inference on your own portraits](#inference-on-your-own-portraits).
-
-## Reproducibility
-
-The exported tensors match the original checkpoint bit for bit. With the same reference portrait, the standalone emotion encoder matched the original for all eight emotions on CPU and CUDA, using both the default prompt and a custom description. The identity tokens also matched exactly on CPU and CUDA in a comparison that exercised the 320-pixel face-detection fallback.
-
-A full comparison with the original inference code used the same reference portrait, awe prompt, weights and seed 1234. All 30 denoising latents and every decoded RGB pixel matched exactly at 864 × 1152. The comparison ran on an RTX 4070 Ti SUPER with both implementations streaming the unchanged weights to the GPU through the validation harness.
+```bash
+huggingface-cli download isYang66/AffectArt --repo-type dataset --local-dir AffectArt
+```
 
 ## Attribution
 
